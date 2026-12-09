@@ -36,7 +36,8 @@ Personal Neovim configuration using **lazy.nvim** as the plugin manager. The con
 
 - `,f` / `,g` / `,b` / `,s` — Telescope: files / grep / buffers / git status
 - `<leader>e` — file explorer (Snacks)
-- `<leader>tg` / `<leader>tv` — float / split terminal (Snacks)
+- `<leader>tf` / `<leader>tg` / `<leader>tv` — float / split / vertical split terminal (Snacks)
+- `<leader>z` (`<C-\>z` in terminal mode) — toggle zoom window (Snacks)
 - `H` / `L` — previous / next buffer (barbar)
 - `<leader>x` — close buffer
 - `<leader>ff` — format buffer (conform)
