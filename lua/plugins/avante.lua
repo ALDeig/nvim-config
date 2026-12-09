@@ -2,49 +2,61 @@ return {
 	"yetone/avante.nvim",
 	-- if you want to build from source then do `make BUILD_FROM_SOURCE=true`
 	-- ⚠️ must add this setting! ! !
-	build = function()
-		-- conditionally use the correct build system for the current OS
-		if vim.fn.has("win32") == 1 then
-			return "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
-		else
-			return "make"
-		end
-	end,
+	build = vim.fn.has("win32") ~= 0 and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
+		or "make",
 	event = "VeryLazy",
 	version = false, -- Never set this value to "*"! Never!
 	---@module 'avante'
-	---@diagnostic disable-next-line: undefined-doc-name
 	---@type avante.Config
 	opts = {
 		-- add any opts here
+		-- this file can contain specific instructions for your project
+		instructions_file = "avante.md",
 		-- for example
-		provider = "openai",
+		provider = "deepseek",
 		providers = {
 			claude = {
-				model = "claude-opus-4-5",
-				-- auth_type = "max",
-			},
-			openai = {
-				-- model = "gpt-4.1",
-				model = "gpt-5.2",
+				endpoint = "https://api.anthropic.com",
+				model = "claude-sonnet",
+				timeout = 30000, -- Timeout in milliseconds
 				extra_request_body = {
-					temperature = 1,
+					temperature = 0.75,
+					max_tokens = 20480,
 				},
 			},
-			-- },
+			deepseek = {
+				__inherited_from = "openai",
+				api_key_name = "DEEPSEEK_API_KEY",
+				-- endpoint = "https://api.deepseek.com/anthropic",
+				endpoint = "https://api.deepseek.com/",
+				model = "deepseek-v4-pro",
+				extra_request_body = {
+					max_tokens = 393216,
+					thinking = { type = "enabled" },
+				},
+			},
+			moonshot = {
+				endpoint = "https://api.moonshot.ai/v1",
+				model = "kimi-k2-0711-preview",
+				timeout = 30000, -- Timeout in milliseconds
+				extra_request_body = {
+					temperature = 0.75,
+					max_tokens = 32768,
+				},
+			},
 		},
 	},
 	dependencies = {
-		"nvim-treesitter/nvim-treesitter",
 		"nvim-lua/plenary.nvim",
 		"MunifTanjim/nui.nvim",
+		{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
 		--- The below dependencies are optional,
-		-- "echasnovski/mini.pick", -- for file_selector provider mini.pick
+		-- "nvim-mini/mini.pick", -- for file_selector provider mini.pick
 		"nvim-telescope/telescope.nvim", -- for file_selector provider telescope
+		-- "hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
 		-- "ibhagwan/fzf-lua", -- for file_selector provider fzf
-		-- "stevearc/dressing.nvim", -- for input provider dressing
 		"folke/snacks.nvim", -- for input provider snacks
-		"echasnovski/mini.icons", -- or nvim-tree/nvim-web-devicons
+		-- "nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
 		-- "zbirenbaum/copilot.lua", -- for providers='copilot'
 		{
 			-- support for image pasting
@@ -68,7 +80,6 @@ return {
 			"MeanderingProgrammer/render-markdown.nvim",
 			opts = {
 				file_types = { "markdown", "Avante" },
-				latex = { enabled = false },
 			},
 			ft = { "markdown", "Avante" },
 		},
