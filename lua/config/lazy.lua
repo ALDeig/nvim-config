@@ -32,4 +32,10 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
+  git = {
+    -- Клоны делаются с --filter=blob:none, поэтому блобы докачиваются
+    -- уже во время checkout. Тяжёлые плагины (copilot.lua тянет ~113 МБ
+    -- бинарников Copilot LSP) не укладываются в дефолтные 120 секунд.
+    timeout = 600,
+  },
 })
