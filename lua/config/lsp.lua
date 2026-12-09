@@ -5,8 +5,15 @@ local configs = require("config.lsp_configs")
 
 vim.lsp.enable({ "ruff", "pyright", "lua_ls", "ts_ls", "html", "protols" })
 vim.lsp.config("ruff", { init_options = configs.ruff })
-vim.lsp.config("pyright", { settings = configs.pyright })
-vim.lsp.set_log_level(vim.lsp.log_levels.OFF)
+-- disablePullDiagnostics обязателен для автоимпортов: если клиент поддерживает
+-- pull-диагностику (Neovim заявляет textDocument.diagnostic.dynamicRegistration),
+-- pyright не запускает фоновый анализ проекта, и в его program попадают только
+-- открытые буферы. Из-за этого автоимпорт не видит символы из остальных файлов.
+vim.lsp.config("pyright", {
+	init_options = { disablePullDiagnostics = true },
+	settings = configs.pyright,
+})
+-- vim.lsp.set_log_level(vim.lsp.log_levels.OFF)
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
