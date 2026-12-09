@@ -117,7 +117,6 @@ M.ruff = {
 		respect_gitignore = true,
 		lineLength = 88,
 		lint = {
-			preview = true,
 			select = { "ALL" },
 			ignore = {
 				"ANN201", -- Отсутствует аннотация типа возвращаемого значения для публичной функции

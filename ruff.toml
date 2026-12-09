@@ -1,8 +1,7 @@
-[tool.ruff]
 line-length = 88
 respect-gitignore = true
 
-[tool.ruff.lint]
+[lint]
 preview = true
 select = ["ALL"]
 ignore = [
