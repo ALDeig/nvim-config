@@ -2,7 +2,6 @@ line-length = 88
 respect-gitignore = true
 
 [lint]
-preview = true
 select = ["ALL"]
 ignore = [
     "ANN201",  # Отсутствует аннотация типа возвращаемого значения для публичной функции
